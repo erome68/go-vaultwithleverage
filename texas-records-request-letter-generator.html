@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Texas Records Request Letter Generator — Vault With Leverage</title>
+<style>
+  :root{
+    --navy:#062C5B;
+    --navy-2:#0e3d77;
+    --steel:#4883BB;
+    --navy-soft:#e4edf6;
+    --gold:#CDA466;
+    --gold-dark:#6b531f;
+    --gold-soft:#f7efdd;
+    --ink:#1c2430;
+    --muted:#5b6572;
+    --line:#d8dee8;
+    --paper:#ffffff;
+    --bg:#f4f6f9;
+    --field:#ffffff;
+    --radius:14px;
+    --bottom-padding:0px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: Georgia, "Times New Roman", serif;
+    background:var(--bg);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+
+  /* ---------- Brand band ---------- */
+  .brand{
+    background:var(--navy);
+    color:#fff;
+    padding:26px 20px 22px;
+    border-bottom:4px solid var(--gold);
+  }
+  .brand-inner{max-width:1120px;margin:0 auto}
+  .brand-name{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:800;
+    letter-spacing:.14em;
+    font-size:.82rem;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 8px;
+  }
+  .brand h1{
+    margin:0;
+    font-size:clamp(1.7rem,4.5vw,2.6rem);
+    line-height:1.12;
+    font-weight:700;
+    max-width:22ch;
+  }
+  .brand .tagline{
+    margin:10px 0 0;
+    font-style:italic;
+    font-size:1.05rem;
+    color:#dbe4f2;
+  }
+  .brand .intro{
+    margin:14px 0 0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.98rem;
+    line-height:1.55;
+    color:#c3cfe0;
+    max-width:62ch;
+  }
+  .brand .intro strong{color:#fff}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 8px}
+  .grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:920px){
+    .grid{grid-template-columns:430px 1fr;align-items:start}
+    .preview-col{position:sticky;top:16px}
+  }
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+  }
+  .card h2{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:1.02rem;
+    margin:0 0 4px;
+    color:var(--navy);
+  }
+  .card .hint{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.86rem;
+    color:var(--muted);
+    margin:0 0 16px;
+    line-height:1.5;
+  }
+  fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+  .grid>*{min-width:0}
+  .row2>div{min-width:0}
+  legend{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:700;
+    font-size:.78rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    padding:0;
+    margin-bottom:10px;
+  }
+  label{
+    display:block;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.88rem;
+    font-weight:600;
+    margin:12px 0 5px;
+    color:var(--ink);
+  }
+  label:first-of-type{margin-top:0}
+  label .opt{font-weight:400;color:var(--muted)}
+  input[type="text"],input[type="email"],input[type="tel"],input[type="date"],textarea,select{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:1rem;
+    padding:10px 12px;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    background:var(--field);
+    color:var(--ink);
+  }
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--steel);outline-offset:1px;border-color:var(--steel)}
+  .field-error{border-color:#b3261e !important;box-shadow:0 0 0 2px rgba(179,38,30,.28)}
+  .req-warning{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#fdf0ef;
+    border:1.5px solid #b3261e;
+    color:#7a1a14;
+    border-radius:9px;
+    padding:12px 14px;
+    font-size:.92rem;
+    line-height:1.5;
+    margin:0 0 12px;
+  }
+  .print-warning{display:none}
+  textarea{resize:vertical;min-height:110px;line-height:1.5}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field-note{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.8rem;color:var(--muted);margin:5px 0 0;line-height:1.45;
+  }
+  .examples{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.84rem;
+    background:var(--gold-soft);
+    border:1px solid #e7d9b4;
+    border-radius:9px;
+    padding:10px 12px;
+    margin-top:10px;
+    line-height:1.55;
+    color:#4d4218;
+  }
+  .examples strong{display:block;margin-bottom:2px;color:#3d340f}
+
+  /* ---------- Letter preview ---------- */
+  .preview-head{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;
+  }
+  .preview-head h2{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:1.02rem;margin:0;color:var(--navy);
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.92rem;font-weight:700;
+    border-radius:9px;
+    padding:10px 16px;
+    cursor:pointer;
+    border:1.5px solid var(--navy);
+    min-height:2.75rem;
+  }
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-2)}
+  .btn-gold{background:var(--gold);border-color:var(--gold-dark);color:#231a00}
+  .btn-gold:hover{background:#d9bb82}
+  .btn-ghost{background:#fff;color:var(--navy)}
+  .btn-ghost:hover{background:var(--navy-soft)}
+  .copy-status{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.86rem;color:#1d6b35;font-weight:600;min-height:1.2em;margin:8px 0 0;
+  }
+  .letter{
+    background:#fff;
+    border:1px solid var(--line);
+    border-top:5px solid var(--gold);
+    border-radius:6px;
+    padding:clamp(20px,4vw,44px);
+    font-size:1rem;
+    line-height:1.65;
+    box-shadow:0 2px 14px rgba(6,44,91,.08);
+    white-space:pre-wrap;
+    word-wrap:break-word;
+  }
+  .letter .ph{color:#4d5764;font-style:italic}
+
+  /* ---------- Small screens: live preview stays in view ---------- */
+  @media(max-width:919px){
+    .preview-col{order:-1;position:sticky;top:8px;z-index:5;align-self:start}
+    .preview-col .card{padding:12px}
+    .letter{max-height:36vh;overflow-y:auto;font-size:.88rem;line-height:1.55;padding:14px 16px}
+    .print-hint{display:none}
+    .copy-status{margin-top:6px}
+  }
+
+  /* ---------- Steps / notes ---------- */
+  .below{max-width:1120px;margin:0 auto;padding:6px 16px 26px}
+  .steps{
+    display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px;
+  }
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .step .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--navy);color:var(--gold);font-weight:800;font-size:.9rem;margin-bottom:8px;
+  }
+  .step h3{margin:0 0 6px;font-size:.98rem;color:var(--navy)}
+  .step p{margin:0;font-size:.9rem;line-height:1.55;color:var(--muted)}
+  .disclaimer{
+    margin-top:18px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:.86rem;line-height:1.6;color:var(--muted);
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;
+  }
+  .disclaimer strong{color:var(--ink)}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--navy);
+    color:#c3cfe0;
+    margin-top:10px;
+    border-top:4px solid var(--gold);
+  }
+  .foot-inner{max-width:1120px;margin:0 auto;padding:28px 20px 34px}
+  .toolkit{
+    background:var(--navy-2);
+    border:1px solid rgba(205,164,102,.55);
+    border-radius:var(--radius);
+    padding:20px;
+    display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+  }
+  .toolkit h2{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:0 0 6px;font-size:1.12rem;color:#fff;
+  }
+  .toolkit p{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:0;font-size:.92rem;line-height:1.55;max-width:56ch;
+  }
+  .toolkit .price{color:var(--gold);font-weight:800}
+  .toolkit a.cta{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:inline-flex;align-items:center;
+    background:var(--gold);color:#231a00;font-weight:800;text-decoration:none;
+    padding:12px 20px;border-radius:9px;min-height:2.75rem;font-size:.95rem;white-space:nowrap;
+  }
+  .toolkit a.cta:hover{background:#d9bb82}
+  .foot-links{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-size:.92rem;
+  }
+  .foot-links a{color:#fff;text-decoration:underline;text-underline-offset:3px;padding:6px 0;display:inline-block}
+  .foot-brand{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:16px 0 0;font-size:.86rem;color:#8fa1bd;
+  }
+  .foot-brand .tag{font-style:normal;color:var(--gold)}
+
+  /* ---------- Print: letter only ---------- */
+  @media print{
+    body{background:#fff;padding:0}
+    .brand,.form-col,.preview-head,.actions,.copy-status,.below,footer,.no-print{display:none !important}
+    .wrap{max-width:none;padding:0}
+    .grid{display:block}
+    .card{border:0;padding:0}
+    .letter{border:0;box-shadow:none;padding:0;font-size:12pt}
+    .letter .ph{color:#000;font-style:normal}
+    body.print-blocked .letter{display:none}
+    body.print-blocked .print-warning{display:block;font-size:12pt;line-height:1.6}
+  }
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="brand-inner">
+    <p class="brand-name">Vault With Leverage</p>
+    <h1>Texas Records Request Letter Generator</h1>
+    <p class="tagline">Your files. Rescued.</p>
+    <p class="intro">In Texas, you have the right to see most records held by a government body. Fill in the form below and this page writes a ready-to-send request letter under the <strong>Texas Public Information Act (Texas Government Code Chapter 552)</strong> — free, no sign-up, nothing leaves your browser.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- ============ FORM ============ -->
+    <section class="card form-col" aria-label="Request details form">
+      <h2>Your request details</h2>
+      <p class="hint">The letter updates as you type. Only your name, the agency, and a description of the records are required — everything else sharpens the letter.</p>
+
+      <form id="reqForm" autocomplete="on" onsubmit="return false">
+        <fieldset>
+          <legend>About you</legend>
+          <label for="fName">Your full name *</label>
+          <input type="text" id="fName" name="name" placeholder="e.g. Jordan Alvarez" autocomplete="name" />
+
+          <label for="fEmail">Your email address <span class="opt">(optional)</span></label>
+          <input type="email" id="fEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+          <p class="field-note">If you give an email, the letter asks the agency to send electronic copies to it. Leave it blank and the letter asks for delivery by mail to your postal address instead.</p>
+
+          <label for="fAddress">Mailing address <span class="opt">(optional)</span></label>
+          <input type="text" id="fAddress" name="address" placeholder="Street, City, TX ZIP" autocomplete="street-address" />
+
+          <label for="fPhone">Phone <span class="opt">(optional)</span></label>
+          <input type="tel" id="fPhone" name="phone" placeholder="(210) 555-0100" autocomplete="tel" />
+        </fieldset>
+
+        <fieldset>
+          <legend>The government body</legend>
+          <label for="fAgency">Agency or government body *</label>
+          <input type="text" id="fAgency" name="agency" placeholder="e.g. City of San Antonio" />
+
+          <label for="fOfficer">Department or Public Information Officer <span class="opt">(optional)</span></label>
+          <input type="text" id="fOfficer" name="officer" placeholder="e.g. City Clerk — Public Information Office" />
+
+          <label for="fAgencyCity">Agency city <span class="opt">(optional)</span></label>
+          <input type="text" id="fAgencyCity" name="agencyCity" placeholder="e.g. San Antonio, Texas" />
+        </fieldset>
+
+        <fieldset>
+          <legend>The records you want</legend>
+          <label for="fRecords">Describe the records *</label>
+          <textarea id="fRecords" name="records" placeholder="e.g. All emails between the Public Works Director and Meridian Paving LLC concerning the Elm Street resurfacing contract, including attachments"></textarea>
+          <div class="examples">
+            <strong>Be specific — it speeds things up</strong>
+            Name the document type (emails, contracts, invoices, body-camera video, inspection reports), the people or offices involved, and any file, case, or contract numbers you know. A narrow, clear request is answered faster and usually costs less.
+          </div>
+
+          <div class="row2">
+            <div>
+              <label for="fFrom">Date from <span class="opt">(optional)</span></label>
+              <input type="date" id="fFrom" name="from" />
+            </div>
+            <div>
+              <label for="fTo">Date to <span class="opt">(optional)</span></label>
+              <input type="date" id="fTo" name="to" />
+            </div>
+          </div>
+          <p class="field-note">If the records fall in a date range, add it — agencies can charge for searching years of files you don't need.</p>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- ============ PREVIEW ============ -->
+    <section class="preview-col" aria-label="Generated letter">
+      <div class="card" style="padding:16px">
+        <div class="preview-head">
+          <h2>Your letter</h2>
+          <div class="actions">
+            <button type="button" class="btn btn-gold" id="copyBtn">Copy letter</button>
+            <button type="button" class="btn btn-ghost" id="emailBtn">Open in email</button>
+          </div>
+        </div>
+        <p class="field-note no-print print-hint" style="margin:0 0 10px">To print: use your browser's Print command — the page is set up so only the letter prints, clean on one sheet.</p>
+        <div class="req-warning no-print" id="reqWarning" role="alert" style="display:none"></div>
+        <div class="letter" id="letterOut" aria-live="polite"></div>
+        <div class="print-warning">This letter is not ready to print yet — the required fields (your full name, the agency or government body, and a description of the records) still need to be filled in on the form.</div>
+        <p class="copy-status" id="copyStatus" role="status"></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<section class="below">
+  <div class="steps">
+    <div class="step">
+      <span class="n">1</span>
+      <h3>Send it</h3>
+      <p>Email the letter to the agency's Public Information Officer (most Texas agencies list a PIA email on their website), or mail it to the agency's main address. Keep a copy and note the date you sent it.</p>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <h3>Watch the clock</h3>
+      <p>The agency must respond “promptly” — in practice, production is expected within 10 business days, or the agency should tell you in writing when the records will be available.</p>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <h3>Mind the cost</h3>
+      <p>Your letter caps surprise charges: if the estimate tops $40, the agency must give you a written itemized estimate and wait for your go-ahead before proceeding. Your letter already asks for exactly that.</p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Please note:</strong> This generator produces a general-purpose template based on the Texas Public Information Act (Texas Government Code Chapter 552). It is not legal advice, and Vault With Leverage is not a law firm. Every request is different — if your request is denied, involves sensitive records, or turns into a dispute, consider speaking with a Texas attorney or the Texas Attorney General's Open Government Hotline.
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="toolkit">
+      <div>
+        <h2>Need to go further than one letter?</h2>
+        <p><strong style="color:#fff">The Citizen's Public Records Request Toolkit — Texas</strong> goes beyond this free letter: follow-up letters when an agency stalls, cost-challenge language, appeal steps, and checklists for tracking every request. <span class="price">$9.99</span></p>
+      </div>
+      <a class="cta" href="https://vaultwithleverage.com/b/b5Cwx" target="_blank" rel="noopener">Get the Toolkit — $9.99</a>
+    </div>
+    <nav class="foot-links" aria-label="Vault With Leverage links">
+      <a href="https://vaultwithleverage.com/b/b5Cwx" target="_blank" rel="noopener">The Citizen's Public Records Request Toolkit — Texas ($9.99)</a>
+      <a href="https://vaultwithleverage.com" target="_blank" rel="noopener">Vault With Leverage store</a>
+    </nav>
+    <p class="foot-brand">Vault With Leverage — <span class="tag">Your files. Rescued.</span> · Free Texas Public Information Act letter generator.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fields = {
+    name: document.getElementById('fName'),
+    email: document.getElementById('fEmail'),
+    address: document.getElementById('fAddress'),
+    phone: document.getElementById('fPhone'),
+    agency: document.getElementById('fAgency'),
+    officer: document.getElementById('fOfficer'),
+    agencyCity: document.getElementById('fAgencyCity'),
+    records: document.getElementById('fRecords'),
+    from: document.getElementById('fFrom'),
+    to: document.getElementById('fTo')
+  };
+  var out = document.getElementById('letterOut');
+  var status = document.getElementById('copyStatus');
+  var plainText = '';
+
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function val(el){ return el.value.trim(); }
+
+  function fmtDate(iso){
+    if(!iso) return '';
+    var p = iso.split('-');
+    if(p.length !== 3) return iso;
+    var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  }
+  function todayLong(){
+    var d = new Date();
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  }
+
+  // Build the letter as segments: {t: text} or {p: placeholder text shown styled in preview, used as-is in plain copy}
+  function build(){
+    var name = val(fields.name), email = val(fields.email), address = val(fields.address),
+        phone = val(fields.phone), agency = val(fields.agency), officer = val(fields.officer),
+        city = val(fields.agencyCity), records = val(fields.records),
+        from = fmtDate(fields.from.value), to = fmtDate(fields.to.value);
+
+    var lines = []; // each line: array of segments, or '' for blank
+    function L(){ lines.push(Array.prototype.slice.call(arguments)); }
+    function B(){ lines.push(null); }
+    function S(t){ return {t:t}; }
+    function P(t){ return {p:t}; }
+
+    // Sender block
+    L(name ? S(name) : P('[Your full name]'));
+    if(address) L(S(address));
+    if(email) L(S(email));
+    if(phone) L(S(phone));
+    B();
+    L(S(todayLong()));
+    B();
+    L(agency ? S(agency) : P('[Government agency]'));
+    if(officer) L(S('Attn: ' + officer));
+    else L(S('Attn: Public Information Officer'));
+    if(city) L(S(city));
+    B();
+    L(S('Re: Public Information Request — Texas Government Code Chapter 552'));
+    B();
+    L(S('Dear Public Information Officer:'));
+    B();
+
+    var range = '';
+    if(from && to) range = ' covering the period from ' + from + ' through ' + to;
+    else if(from) range = ' from ' + from + ' to the present';
+    else if(to) range = ' through ' + to;
+
+    L(S('Under the Texas Public Information Act, Texas Government Code Chapter 552, I request copies of the following public information' + range + ':'));
+    B();
+    L(records ? S(records) : P('[Describe the records you are requesting — document types, people or offices involved, and any case, file, or contract numbers.]'));
+    B();
+
+    if(email){
+      L(S('Please provide the records in electronic form by email to ' + email + ' where possible. If any record exists only in paper form, a scanned electronic copy is acceptable.'));
+    } else if(address){
+      L(S('Please mail the records to me at ' + address + '. If any record is available only in electronic form, please contact me and I will provide an email address for delivery.'));
+    } else {
+      L(S('Please mail the records to me by U.S. mail at the address I provide with this request. If no mailing address appears above, I will supply one on request before the records are produced.'));
+    }
+    B();
+    L(S('If the estimated cost of responding to this request will exceed $40, please do not proceed before notifying me. As provided by Texas Government Code § 552.2615, please send me a written, itemized estimate of the charges first, so I can confirm, modify, or withdraw the request before any charges are incurred.'));
+    B();
+    L(S('If any part of this request is unclear, please contact me so I can clarify it rather than delaying or narrowing the request. If you withhold any record or portion of a record, please identify the specific exception under Chapter 552 that you believe applies.'));
+    B();
+    L(S('Thank you for your attention to this request. I look forward to your response within the time required by the Act.'));
+    B();
+    L(S('Sincerely,'));
+    B(); B();
+    L(name ? S(name) : P('[Your full name]'));
+    if(email) L(S(email));
+    if(phone) L(S(phone));
+
+    // Render preview (HTML) and plain text
+    var html = '', text = '';
+    lines.forEach(function(line){
+      if(line === null){ html += '\n'; text += '\n'; return; }
+      line.forEach(function(seg){
+        if(seg.t !== undefined){ html += esc(seg.t); text += seg.t; }
+        else { html += '<span class="ph">' + esc(seg.p) + '</span>'; text += seg.p; }
+      });
+      html += '\n'; text += '\n';
+    });
+    out.innerHTML = html.replace(/\n$/, '');
+    plainText = text.replace(/\n+$/,'') + '\n';
+  }
+
+  // ---- Required-field enforcement ----
+  var warning = document.getElementById('reqWarning');
+  var required = [
+    { el: fields.name,    label: 'your full name' },
+    { el: fields.agency,  label: 'the agency or government body' },
+    { el: fields.records, label: 'a description of the records' }
+  ];
+  function missingRequired(){
+    return required.filter(function(r){ return !val(r.el); });
+  }
+  function paintErrors(missing){
+    required.forEach(function(r){
+      var isMissing = missing.indexOf(r) !== -1;
+      r.el.classList.toggle('field-error', isMissing);
+      if(isMissing) r.el.setAttribute('aria-invalid','true');
+      else r.el.removeAttribute('aria-invalid');
+    });
+  }
+  function showWarning(missing, action){
+    paintErrors(missing);
+    warning.innerHTML = '<strong>Not ready yet.</strong> Before you ' + action + ', please fill in: ' +
+      missing.map(function(r){ return r.label; }).join(', ') + '.';
+    warning.style.display = 'block';
+  }
+  function clearWarning(){
+    warning.style.display = 'none';
+    warning.innerHTML = '';
+    paintErrors([]);
+  }
+  function validate(action){
+    var missing = missingRequired();
+    if(!missing.length){ clearWarning(); return true; }
+    showWarning(missing, action);
+    var first = missing[0].el;
+    first.scrollIntoView({ behavior:'smooth', block:'center' });
+    window.setTimeout(function(){ try { first.focus({ preventScroll:true }); } catch(e){ first.focus(); } }, 350);
+    return false;
+  }
+
+  Object.keys(fields).forEach(function(k){
+    fields[k].addEventListener('input', function(){
+      status.textContent='';
+      // Clear a field's highlight as soon as it is filled; hide the warning once all required fields are in.
+      if(!missingRequired().length) clearWarning();
+      else paintErrors(missingRequired());
+      build();
+    });
+    fields[k].addEventListener('change', build);
+  });
+  build();
+
+  window.addEventListener('beforeprint', function(){
+    var missing = missingRequired();
+    if(missing.length){
+      document.body.classList.add('print-blocked');
+      showWarning(missing, 'print the letter');
+    }
+  });
+  window.addEventListener('afterprint', function(){
+    document.body.classList.remove('print-blocked');
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    if(!validate('copy the letter')) return;
+    function done(){
+      status.textContent = 'Letter copied — paste it into your email or a document.';
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = plainText;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ status.textContent = 'Copy did not work in this browser — select the letter text and copy it manually.'; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(plainText).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  document.getElementById('emailBtn').addEventListener('click', function(){
+    if(!validate('open the letter in email')) return;
+    var agency = val(fields.agency);
+    var subject = 'Public Information Request — Texas Government Code Chapter 552' + (agency ? ' — ' + agency : '');
+    var a = document.createElement('a');
+    a.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(plainText);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+})();
+</script>
+</body>
+</html>
